@@ -1,46 +1,14 @@
-//
-//  smm_object.h
-//  SMMarble object
-//
-//  Created by Juyeop Kim on 2023/11/05.
-//
-
 #ifndef smm_object_h
 #define smm_object_h
 
-/* node type :
-    lecture,
-    restaurant,
-    laboratory,
-    home,
-    experiment,
-    foodChance,
-    festival
-*/
-
-
-/* grade :
-    A+,
-    A0,
-    A-,
-    B+,
-    B0,
-    B-,
-    C+,
-    C0,
-    C-
-*/s
-
-
-
-//object generation
-int smmObj_genNode(void);
-
-//member retrieving
-
-
-//element to string
-
-
-
-#endif /* smm_object_h */
+typedef enum {lecture, restaurant, laboratory, home, experiment, foodChance, festival, foodCard, festCard, gradeRecord} smmNode_e;
+typedef enum {Aplus, Azero, Aminus, Bplus, Bzero, Bminus, Cplus, Czero, Cminus} smmGrade_e;
+void *smmObj_genObject(char *name, int type, int credit, int energy, int grade);
+char *smmObj_getObjectName(void *obj);
+int smmObj_getObjectType(void *obj);
+int smmObj_getObjectCredit(void *obj);
+int smmObj_getObjectEnergy(void *obj);
+int smmObj_getObjectGrade(void *obj);
+char *smmObj_getNodeName(int type);
+char *smmObj_getGradeName(int grade);
+#endif
